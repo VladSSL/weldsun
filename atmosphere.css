@@ -1,0 +1,52 @@
+#atmosphere{bottom:var(--b);left:var(--l)}
+#atmosphere button[aria-pressed=true]:not(#motion){color:#ffad68}
+#atmosphere button[aria-pressed=false]#motion{color:#ffad68}
+.real #lampToggle,.real #motion,.real #atmosphere i{display:none}
+#restore{bottom:calc(var(--b) + 62px)}
+#sky,#particles,#lighting,#monitor,#outdoors{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#outdoors{background-size:100% 100%;background-repeat:no-repeat;will-change:transform}
+#sky{overflow:hidden}
+#particles{z-index:1}
+#world #regions{z-index:3}
+.movable #piece{z-index:4}
+#lighting{z-index:2;overflow:visible}
+#lighting .switch-face{cursor:pointer;pointer-events:all;fill:transparent}
+#lighting .switch-face:hover{fill:#ffd49e22;stroke:#ffcb93;stroke-width:1.5}
+#lampOn,#lampOff,#shadeOff{transition:opacity .32s}
+#lampOff,#shadeOff,.unlit #lampOn{opacity:0}
+.unlit #lampOff,.unlit #shadeOff{opacity:1}
+#monitor{z-index:2;filter:drop-shadow(0 0 4px #47cee888)}
+#readout{transform-origin:0 0;position:absolute;width:240px;height:100px;background:#0b2837;border:3px solid #133043;overflow:hidden}
+#readout svg{display:block;width:100%;height:100%}
+#readout .boot{animation:boot 1.9s ease-out both}
+#readout .meter{animation:meter 6s cubic-bezier(.43,.07,.3,1) infinite alternate;transform-origin:0 0}
+#readout .sweep{animation:sweep 6s linear infinite}
+#readout .index{animation:glimmer 2.8s ease-in-out infinite alternate}
+.still #readout *{animation:none!important}
+@keyframes boot{0%{opacity:0}20%{opacity:.12}65%,100%{opacity:1}}
+@keyframes glimmer{0%{opacity:.39}100%{opacity:1}}
+@keyframes sweep{from{transform:translateX(-180px)}to{transform:translateX(240px)}}
+@keyframes meter{0%{transform:scaleX(.2)}45%{transform:scaleX(.59)}100%{transform:scaleX(.94)}}
+#sky,#monitor,#lighting,#particles{display:block}
+.real :is(#sky,#monitor,#lighting,#particles){display:none}
+#world #piece:not([hidden]){z-index:2}
+#world #regions{pointer-events:none}
+body.movable #world #piece:not([hidden]){z-index:4}
+body:not(.movable) #world #piece{pointer-events:none}
+#world #regions polygon{pointer-events:all}
+body:not(.real) #stage{transform-origin:50% 50%}
+@media(max-width:410px){
+ #atmosphere button,#zoom button{width:38px;height:40px}
+}
+@media(max-width:320px){
+ #atmosphere button,#zoom button{width:34px}
+}
+@media(max-aspect-ratio:107/100){
+ #view{right:auto;left:calc(50% + 4px)}
+ #head{left:auto;right:calc(50% + 4px)}
+}
+#daylight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#daylight::before{content:"";display:block;position:absolute;inset:-6%;background:linear-gradient(132deg,rgba(255,246,217,.16),rgba(255,245,211,.06) 39%,transparent 67%);clip-path:polygon(3% 19%,25% 7%,82% 73%,39% 77%)}
+#daylight{filter:blur(20px)}
+.tall-mode #daylight:before{clip-path:polygon(3% 18%,23% 7%,80% 57%,49% 66%)}
+.real #daylight{display:none}

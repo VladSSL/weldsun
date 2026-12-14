@@ -1,0 +1,83 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171a1c">
+<title>Механик 200 MIR · Мастерская</title>
+<style>
+:root{color-scheme:dark;--a:#ff7326;--pad:clamp(13px,2.15vw,36px);--t:max(var(--pad),env(safe-area-inset-top));--b:max(var(--pad),env(safe-area-inset-bottom));--l:max(var(--pad),env(safe-area-inset-left));--r:max(var(--pad),env(safe-area-inset-right))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#171a1c;color:white;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;user-select:none;overflow:hidden;overscroll-behavior:none}
+button{cursor:pointer;border:0;background:none;color:inherit;font:inherit;padding:0;display:flex;justify-content:center;align-items:center;border-radius:50%;flex-shrink:0;touch-action:manipulation;width:44px;height:44px;transition:background .18s}
+button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+[hidden]{display:none!important}
+main,#stage,#shade,#pins,#back{position:absolute;inset:0;overflow:hidden}
+#stage{touch-action:none;outline:none;background:#151717}
+#back{background:center/cover;filter:blur(20px) brightness(.66);transform:scale(1.1)}
+#world{position:absolute;transform-origin:0 0;will-change:transform}
+.move{transition:transform .55s cubic-bezier(.21,.77,.23,1)}
+#photo,#regions{display:block;position:absolute;inset:0;width:100%;height:100%}
+#photo{pointer-events:none}
+#shade{pointer-events:none;background:linear-gradient(0deg,#05090f52,transparent 14%,transparent 88%,#080d1212)}
+.real #shade,.real #back{opacity:0}
+.real #stage{background:#f9f9f9}
+#regions polygon{fill:transparent;pointer-events:all;cursor:pointer}
+#pins{pointer-events:none}
+.pin{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);pointer-events:auto}
+.pin::before,.pin::after{content:"";border-radius:50%;position:absolute;box-sizing:border-box;transition:transform .18s,background .18s}
+.pin:before{width:26px;height:26px;border:1.5px solid #fffffff5;box-shadow:0 1px 5px #0006,inset 0 0 7px #0004;background:#151a1f56;backdrop-filter:blur(2px)}
+.pin:after{width:10px;height:10px;background:var(--a);box-shadow:0 0 0 1.5px white,0 0 9px #ff731caa}
+.pin.minor:before{height:17px;width:17px;border:1px solid #ffffffd9}
+.pin.minor:after{height:6px;width:6px;background:white;box-shadow:0 1px 3px #0009}
+.pin.over:before,.pin:focus-visible:before{transform:scale(1.28);background:#f66b1fe0}
+.pin.over:after{background:white}
+#hint{position:absolute;pointer-events:none;max-width:90vw;background:#11171bee;border:1px solid #ffffff30;font-size:.9rem;font-weight:550;padding:8px 14px;border-radius:11px;box-shadow:0 4px 14px #0003}
+.glass{background:#15191dd9;backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);border:1px solid #ffffff40;box-shadow:0 3px 16px #0002,0 1px 4px #0001}
+.tools{position:absolute;display:flex;align-items:center;border-radius:30px;padding:3px}
+#head{left:var(--l);top:var(--t)}
+#view{right:var(--r);top:var(--t)}
+#zoom{right:var(--r);bottom:var(--b)}
+.tools i{height:18px;width:1px;background:#ffffff3d}
+button:active{background:#ffffff28}
+@media(hover:hover){button:not(.pin):hover{background:#ffffff20}}
+#original[aria-pressed=true],#visibility[aria-pressed=false]{color:#ff964f}
+h1,h2,p{margin:0}
+h2{font-size:1.2rem;line-height:1.25;font-weight:650;letter-spacing:-.02em;padding-right:28px}
+#close{position:absolute;right:6px;top:6px}
+footer{display:flex;align-items:center;gap:6px;border-top:1px solid #ffffff24;padding-top:8px;margin:0 -7px 0 -4px}
+#compare{width:auto;padding:0 8px;gap:8px;font-size:.91rem;font-weight:550;border-radius:14px;margin-right:auto;color:#ff9d5d}
+#compare svg{width:19px;height:19px}
+footer button:not(#compare){background:#ffffff10}
+footer button:hover{background:#ffffff23!important}
+dialog{margin:auto auto auto var(--l);border-radius:24px;padding:0;color:white;width:min(374px,calc(100% - var(--l) - var(--r)));max-height:calc(100% - var(--t) - var(--b));background-color:#151a1ef5!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff44 transparent}
+dialog[open]{animation:appear .2s ease-out}
+dialog::backdrop{background:#05090e44}
+header{display:flex;position:sticky;top:0;align-items:center;justify-content:space-between;background:#191e22;z-index:1;padding:12px 10px 12px 21px;border-bottom:1px solid #ffffff1f}
+h1{font-size:1.14rem;font-weight:630}
+#items{padding:7px}
+#items button{border-radius:14px;justify-content:start;width:100%;height:auto;padding:7px 10px;gap:13px;text-align:left;font-weight:500}
+#items button[aria-current=true]{color:#ff995a;background:#ff843414}
+.thumb{height:44px;width:62px;flex-shrink:0;border-radius:8px;background-repeat:no-repeat;background-color:#f9f9f9}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}}
+@media(max-width:740px),(max-height:540px){
+:root{--pad:12px}
+.tools{padding:2px}.tools button{width:41px;height:41px}
+.pin{width:32px;height:32px}.pin:before{height:21px;width:21px}.pin:after{width:8px;height:8px}
+.pin.minor:before{height:14px;width:14px}.pin.minor:after{height:5px;width:5px}
+footer{padding-top:4px}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.real .pin{width:22px;height:22px}.real .pin:before{width:14px;height:14px}.real .pin:after{height:5px;width:5px}.real .minor:before{width:10px;height:10px}.real .minor:after{width:4px;height:4px}}</style><link rel="stylesheet" href="drag.css"><link rel="stylesheet" href="cards.css"><link rel="stylesheet" href="flight.css"><link rel="stylesheet" href="atmosphere.css"></head>
+<body><main aria-label="Мастерская. Механик 200 MIR">
+<div id="stage"><div id="back"></div>
+<div id="world"><img id="photo" alt="Станок Механик 200 MIR и оснастка" draggable="false"><svg id="regions" aria-hidden="true" preserveAspectRatio="none"></svg><div id="piece" hidden><div id="contact"></div><div id="cabinet" data-id="4"></div></div></div>
+<div id="shade"></div><div id="pins"></div><div id="hint" hidden></div></div>
+<div class="tools glass" id="head"><button id="catalog" aria-label="Комплект станка" aria-haspopup="dialog"></button><i></i><button id="original" aria-label="Исходное фото" aria-pressed="false"></button></div>
+<div class="tools glass" id="view"><button id="visibility" aria-label="Скрыть метки" aria-pressed="true"></button><i></i><button id="full" aria-label="На весь экран"></button></div>
+<div class="tools glass" id="zoom"><button id="minus" aria-label="Отдалить"></button><button id="reset" aria-label="Общий вид"></button><button id="plus" aria-label="Приблизить"></button></div>
+<button class="glass" id="restore" hidden aria-label="Вернуть шкаф на место"></button><dialog id="detail" aria-labelledby="part" aria-describedby="desc"><div id="panel"><figure id="product" role="img"></figure><div id="info"><small>Механик 200 MIR</small>
+<button id="close" aria-label="Закрыть"></button>
+<h2 id="part" aria-live="polite"></h2><p id="desc"></p>
+<footer><button id="compare"></button><button id="prev" aria-label="Предыдущая деталь"></button><button id="next" aria-label="Следующая деталь"></button></footer></div></div><div id="flight" aria-hidden="true"></div></dialog>
+<dialog id="list" class="glass" aria-labelledby="model"><header><h1 id="model">Механик 200 MIR</h1><button id="dismiss" aria-label="Закрыть список"></button></header><div id="items"></div></dialog>
+</main><script src="parts.js"></script><script src="cards.js"></script><script src="workshop.js"></script><script src="flight.js"></script><script src="atmosphere.js"></script></body></html>
