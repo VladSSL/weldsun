@@ -4,11 +4,10 @@ const make=(tag,id,parent,before=null)=>{
  const e=document.createElement(tag);e.id=id;parent.insertBefore(e,before);return e;
 };
 const sky=make('div','sky',world,$('regions')),outdoors=make('div','outdoors',sky);
-const field=make('canvas','particles',world,$('regions')),ctx=field.getContext('2d');
 const lightBeam=make('div','daylight',world,$('regions'));
 const lamp=make('div','lighting',world,$('regions'));
 const hmi=make('div','monitor',world,$('regions'));
-[sky,field,lamp,hmi].forEach(e=>e.setAttribute('aria-hidden','true'));
+[sky,lamp,hmi].forEach(e=>e.setAttribute('aria-hidden','true'));
 const atmosphere=make('div','atmosphere',document.querySelector('main'),detail);
 atmosphere.className='tools glass';
 atmosphere.innerHTML='<button id="lampToggle"></button><i></i><button id="sound"></button><i></i><button id="motion"></button>';
@@ -85,8 +84,6 @@ function lampGraphic(){
  </g></g>
  <ellipse class="switch-face" cx="${lx}" cy="${ly-14}" rx="53" ry="44" data-id="-2"><title>Настольная лампа</title></ellipse></svg>`;
 }
-const dust=Array.from({length:112},()=>[Math.random(),Math.random(),Math.random(),Math.random()*6.28]);
-let scaleField=1;
 function setupScene(){
  resetParallax();body.classList.toggle('tall-mode',v===1);
  if(real){requestFrame();return}
@@ -96,12 +93,9 @@ function setupScene(){
  lampGraphic();
  $('readout').style.transform=v?'matrix(.465,-.149,.268,.34,331,514)':'matrix(.452,-.075,.325,.40,469,342)';
  pin[5].style.marginLeft='0';
- scaleField=Math.min(1.45,Math.max(.85,window.devicePixelRatio*W/w));
- field.width=w*scaleField;field.height=h*scaleField;
- ctx.setTransform(scaleField,0,0,scaleField,0,0);
  requestFrame()
 }
-let mx=0,my=0,tx=0,ty=0,frame=0,last=0,time=0;
+let mx=0,my=0,tx=0,ty=0,frame=0,last=0;
 function resetParallax(){
  tx=ty=mx=my=0;stage.style.transform='';outdoors.style.transform=''
 }
@@ -118,27 +112,12 @@ function renderScene(now){
  if(playing&&now-last<30){requestFrame();return}
  const delta=Math.min(.06,(now-last)*.001);last=now;
  if(playing&&!detail.open&&!list.open){
-  time+=delta;
   if(z>1.001||hold)tx=ty=0;
   const k=1-Math.exp(-delta*6);
   mx+=(tx-mx)*k;my+=(ty-my)*k;
-  // Three depth planes: the window, workbench and foreground particles.
   const depth=Math.min(1,W/900);
   stage.style.transform='perspective(1800px) translate3d('+(-mx*4*depth)+'px,'+(-my*3*depth)+'px,0) rotateY('+(mx*.46)+'deg) rotateX('+(-my*.36)+'deg) scale(1.016)';
   outdoors.style.transform='translate3d('+(mx*3.5)+'px,'+(my*2.4)+'px,0)';
- }
- if((detail.open||list.open)&&playing){requestFrame();return}
- ctx.clearRect(0,0,w,h);
- // Window light and floating motes sit above the surface, not on the window.
- for(const [a,b,c,d] of dust){
-  const py=70+b*(v?1010:667)+22*Math.sin(.31*time+d)+9*Math.cos(.48*time+a*9)-my*c*19;
-  const px=(v?18:72)+a*(v?504:724)+b*(v?220:437)+17*Math.sin(time*.24+d*1.6)-mx*c*24;
-  if(px<(v?257:449)&&py<(v?286-.62*px:220-.18*px))continue;
-  const alpha=(.29+.25*Math.sin(time*.88+d))*(1-.52*b);
-  const size=.55+c*1.33;
-  ctx.fillStyle='rgba(255,238,189,'+alpha+')';
-  ctx.beginPath();ctx.arc(px,py,size,0,2*Math.PI);ctx.fill();
-  if(c>.73){ctx.fillStyle='rgba(255,223,145,'+alpha*.19+')';ctx.beginPath();ctx.arc(px,py,size*2.6,0,2*Math.PI);ctx.fill()}
  }
  if(playing)requestFrame()
 }
